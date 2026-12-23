@@ -16,19 +16,19 @@ import {
 import clsx from 'clsx';
 
 // Form wrapper with context
-interface FormProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  onSubmit: SubmitHandler<T>;
+interface FormProps<T extends FieldValues, TOutput> {
+  form: UseFormReturn<T, unknown, TOutput>;
+  onSubmit: SubmitHandler<TOutput>;
   children: React.ReactNode;
   className?: string;
 }
 
-export function Form<T extends FieldValues>({
+export function Form<T extends FieldValues, TOutput = T>({
   form,
   onSubmit,
   children,
   className,
-}: FormProps<T>) {
+}: FormProps<T, TOutput>) {
   return (
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className={className}>

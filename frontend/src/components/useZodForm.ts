@@ -13,16 +13,18 @@ import {
   type DefaultValues,
 } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ZodSchema } from 'zod';
+import type { ZodType } from 'zod';
 
-// Hook for creating forms with zod validation
-export function useZodForm<T extends FieldValues>(
-  schema: ZodSchema<T>,
-  defaultValues?: Partial<T>
+// Hook for creating forms with zod validation. TInput is what the fields hold
+// and TOutput is what onSubmit receives. They differ when the schema converts
+// values, e.g. z.coerce.number().
+export function useZodForm<TInput extends FieldValues, TOutput = TInput>(
+  schema: ZodType<TOutput, TInput>,
+  defaultValues?: Partial<TInput>
 ) {
-  return useForm<T>({
+  return useForm<TInput, unknown, TOutput>({
     resolver: zodResolver(schema),
-    defaultValues: defaultValues as DefaultValues<T> | undefined,
+    defaultValues: defaultValues as DefaultValues<TInput> | undefined,
     mode: 'onBlur',
   });
 }
