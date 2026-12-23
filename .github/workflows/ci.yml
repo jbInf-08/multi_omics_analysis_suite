@@ -234,6 +234,11 @@ jobs:
           python -m pip install --upgrade pip
           # Pinned for the same reason as the linters above.
           pip install safety==3.8.1 bandit==1.9.4
+          # safety 3.8.1 is the newest release and caps filelock below 4, but every
+          # filelock 3.x has open advisories, so the check below could only fail
+          # -- on the scanner's own dependency. Install the patched filelock over
+          # that cap, and drop this line once safety allows filelock 4.
+          pip install --upgrade "filelock>=4.3"
 
       - name: Run Safety check
         run: safety check --full-report
